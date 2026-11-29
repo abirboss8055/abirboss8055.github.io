@@ -119,10 +119,22 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-let activeRepos = [...REPOSITORIES];
+let allRepos = [...REPOSITORIES];
+let activeRepos = [...allRepos];
 let activeIndex = 0;
 let autoRotate = true;
 let orbitTimer = null;
+
+function updateRepoCounts() {
+  const allBtn = document.querySelector(".filter-btn[data-filter='all']");
+  if (allBtn) {
+    allBtn.textContent = `All (${allRepos.length})`;
+  }
+  const statNum = document.querySelector(".stat-num[data-count]");
+  if (statNum) {
+    statNum.textContent = String(allRepos.length);
+  }
+}
 
 function getOrbitRadius() {
   if (!orbitalStage) return 180;
@@ -133,8 +145,8 @@ function buildOrbit(filter = "all") {
   if (!orbitalDial) return;
   activeRepos =
     filter === "all"
-      ? [...REPOSITORIES]
-      : REPOSITORIES.filter((repo) => repo.category === filter);
+      ? [...allRepos]
+      : allRepos.filter((repo) => repo.category === filter);
 
   activeIndex = 0;
   orbitalDial.innerHTML = "";
@@ -395,6 +407,26 @@ function bindCursorHover() {
   });
 }
 
+async function loadSyncedRepos() {
+  try {
+    const res = await fetch(`./repos.json?v=${Date.now()}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      allRepos = data;
+      updateRepoCounts();
+      const activeFilterBtn = document.querySelector(".filter-btn.active");
+      const currentFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : "all";
+      buildOrbit(currentFilter);
+      startAutoOrbit();
+    }
+  } catch {
+    // Keep built-in fallback list when opened offline or via file://
+  }
+}
+
+updateRepoCounts();
 buildOrbit("all");
 startAutoOrbit();
 bindCursorHover();
+loadSyncedRepos();

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "orderguard",
+    "title": "Orderguard",
+    "language": "PHP",
+    "category": "app",
+    "description": "Lightweight WooCommerce anti-fake-order plugin supporting Classic Checkout, Block Checkout, and CartFlows with IP/device locking and WhatsApp support.",
+    "repoUrl": "https://github.com/abirboss8055/orderguard",
+    "liveUrl": "https://abirboss8055.github.io/orderguard/"
+  },
+  {
+    "name": "hostscout",
+    "title": "Hostscout",
+    "language": "HTML",
+    "category": "automation",
+    "description": "Serverless daily tracker for domain promos, web hosting coupons, and free hosting providers, automated with Node.js and GitHub Actions.",
+    "repoUrl": "https://github.com/abirboss8055/hostscout",
+    "liveUrl": "https://abirboss8055.github.io/hostscout/"
+  },
+  {
+    "name": "chronocast",
+    "title": "Chronocast",
+    "language": "HTML",
+    "category": "automation",
+    "description": "Headless, serverless multi-platform social scheduler with an AI-ready JSON schema, automated via GitHub Actions.",
+    "repoUrl": "https://github.com/abirboss8055/chronocast",
+    "liveUrl": "https://abirboss8055.github.io/chronocast/"
+  },
+  {
+    "name": "tech-opportunity-radar",
+    "title": "Tech Opportunity Radar",
+    "language": "HTML",
+    "category": "automation",
+    "description": "Serverless daily aggregator for remote tech roles, internships, and open-source hackathons-automated with Node.js and GitHub Actions.",
+    "repoUrl": "https://github.com/abirboss8055/tech-opportunity-radar",
+    "liveUrl": "https://abirboss8055.github.io/tech-opportunity-radar/"
+  },
+  {
+    "name": "Serverless-Uptime-Monitor",
+    "title": "Serverless Uptime Monitor",
+    "language": "HTML",
+    "category": "automation",
+    "description": "Public HTML repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/Serverless-Uptime-Monitor",
+    "liveUrl": null
+  },
+  {
+    "name": "serverless-data-pipeline",
+    "title": "Serverless Data Pipeline",
+    "language": "HTML",
+    "category": "automation",
+    "description": "Public HTML repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/serverless-data-pipeline",
+    "liveUrl": null
+  },
+  {
+    "name": "Task-Management-System",
+    "title": "Task Management System",
+    "language": "TypeScript",
+    "category": "app",
+    "description": "Task Management System for growing brands",
+    "repoUrl": "https://github.com/abirboss8055/Task-Management-System",
+    "liveUrl": null
+  },
+  {
+    "name": "AI-Prompt-Version-Control-System",
+    "title": "AI Prompt Version Control System",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Public JavaScript repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/AI-Prompt-Version-Control-System",
+    "liveUrl": null
+  },
+  {
+    "name": "AR-Hridoy",
+    "title": "AR Hridoy",
+    "language": "HTML",
+    "category": "frontend",
+    "description": "Public HTML repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/AR-Hridoy",
+    "liveUrl": null
+  }
+]
