@@ -1,5 +1,14 @@
 [
   {
+    "name": "metapeek",
+    "title": "Metapeek",
+    "language": "HTML",
+    "category": "frontend",
+    "description": "Client-side Social & SEO link preview debugger and Open Graph meta tag generator for Google, WhatsApp, Facebook, X, and LinkedIn.",
+    "repoUrl": "https://github.com/abirboss8055/metapeek",
+    "liveUrl": "https://heyabir.bro.bd/metapeek/"
+  },
+  {
     "name": "AR-Hridoy",
     "title": "AR Hridoy",
     "language": "HTML",
