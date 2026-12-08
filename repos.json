@@ -1,9 +1,18 @@
 [
   {
+    "name": "abirboss8055",
+    "title": "Abirboss8055",
+    "language": "Web",
+    "category": "frontend",
+    "description": "Public web repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/abirboss8055",
+    "liveUrl": null
+  },
+  {
     "name": "type-drive-city",
     "title": "Type Drive City",
-    "language": "HTML",
-    "category": "frontend",
+    "language": "JavaScript",
+    "category": "app",
     "description": "3D browser driving game where you drive by typing.",
     "repoUrl": "https://github.com/abirboss8055/type-drive-city",
     "liveUrl": "https://heyabir.bro.bd/type-drive-city"
