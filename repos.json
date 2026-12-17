@@ -1,5 +1,14 @@
 [
   {
+    "name": "pixsqueeze",
+    "title": "Pixsqueeze",
+    "language": "HTML",
+    "category": "frontend",
+    "description": "Zero-upload, 100% browser-based bulk WebP converter and visually lossless image compressor with progressive downscaling and before/after split inspection.",
+    "repoUrl": "https://github.com/abirboss8055/pixsqueeze",
+    "liveUrl": "https://heyabir.bro.bd/pixsqueeze/"
+  },
+  {
     "name": "abirboss8055",
     "title": "Abirboss8055",
     "language": "Web",
