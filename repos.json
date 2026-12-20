@@ -1,5 +1,14 @@
 [
   {
+    "name": "doomsday",
+    "title": "Doomsday",
+    "language": "HTML",
+    "category": "frontend",
+    "description": "Public HTML repository on GitHub.",
+    "repoUrl": "https://github.com/abirboss8055/doomsday",
+    "liveUrl": null
+  },
+  {
     "name": "pixsqueeze",
     "title": "Pixsqueeze",
     "language": "HTML",
