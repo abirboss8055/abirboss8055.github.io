@@ -2,9 +2,9 @@
   {
     "name": "doomsday",
     "title": "Doomsday",
-    "language": "HTML",
-    "category": "frontend",
-    "description": "Public HTML repository on GitHub.",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Public JavaScript repository on GitHub.",
     "repoUrl": "https://github.com/abirboss8055/doomsday",
     "liveUrl": null
   },
