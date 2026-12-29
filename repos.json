@@ -1,5 +1,14 @@
 [
   {
+    "name": "cardforge",
+    "title": "Cardforge",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-backend animated greeting card and store promo studio with an auto-updating 2027+ event calendar, English & Bengali support, magic share links, live countdowns, and PNG/WebP/video export.",
+    "repoUrl": "https://github.com/abirboss8055/cardforge",
+    "liveUrl": "https://heyabir.bro.bd/cardforge/"
+  },
+  {
     "name": "qrforge",
     "title": "Qrforge",
     "language": "HTML",
