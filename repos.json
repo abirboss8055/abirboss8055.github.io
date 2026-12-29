@@ -1,5 +1,14 @@
 [
   {
+    "name": "qrforge",
+    "title": "Qrforge",
+    "language": "HTML",
+    "category": "frontend",
+    "description": "Zero-upload, 100% browser-based branded QR code and vCard studio with custom dot patterns, center logo support, live contrast checks, and print-ready PNG/SVG/WebP export.",
+    "repoUrl": "https://github.com/abirboss8055/qrforge",
+    "liveUrl": "https://heyabir.bro.bd/qrforge/"
+  },
+  {
     "name": "doomsday",
     "title": "Doomsday",
     "language": "JavaScript",
