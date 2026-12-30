@@ -1,5 +1,14 @@
 [
   {
+    "name": "dropbeam",
+    "title": "Dropbeam",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-server peer-to-peer file and text transfer tool using WebRTC DataChannels, deflate-raw + Base45 QR handshakes, 16 KB chunked streaming, SHA-256 verification, and 4-digit DTLS pairing codes.",
+    "repoUrl": "https://github.com/abirboss8055/dropbeam",
+    "liveUrl": "https://heyabir.bro.bd/dropbeam/"
+  },
+  {
     "name": "cardforge",
     "title": "Cardforge",
     "language": "JavaScript",
