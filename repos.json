@@ -1,5 +1,14 @@
 [
   {
+    "name": "vectorforge",
+    "title": "Vectorforge",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-upload browser-based bitmap-to-SVG logo and sketch tracer with Potrace WASM + pure JS fallback, B/W trace, multi-color K-Means++ posterization, split compare, live layer recoloring, and SVG/PNG export.",
+    "repoUrl": "https://github.com/abirboss8055/vectorforge",
+    "liveUrl": "https://heyabir.bro.bd/vectorforge/"
+  },
+  {
     "name": "dropbeam",
     "title": "Dropbeam",
     "language": "JavaScript",
