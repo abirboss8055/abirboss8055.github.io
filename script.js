@@ -650,34 +650,47 @@ function buildAppCard(app, dragState) {
   return card;
 }
 
-function setupAutoSwipeRow(viewport, track, items, direction = 1, speed = 0.5) {
+function setupAutoSwipeRow(viewport, track, items, direction = 1, speed = 0.65) {
   if (!viewport || !track || !items.length) return;
   track.innerHTML = "";
 
   const dragState = { isDown: false, startX: 0, scrollStart: 0, moved: false };
 
-  // Duplicate items twice so the loop resets seamlessly
-  const repeated = [...items, ...items, ...items];
-  repeated.forEach((app) => {
-    track.appendChild(buildAppCard(app, dragState));
-  });
+  // Repeat items 4 times so the infinite marquee loop is seamless on any screen width
+  const setsCount = 4;
+  for (let s = 0; s < setsCount; s++) {
+    items.forEach((app) => {
+      track.appendChild(buildAppCard(app, dragState));
+    });
+  }
 
   let paused = false;
+  let scrollPos = 0;
 
   requestAnimationFrame(() => {
-    const singleSetWidth = track.scrollWidth / 3;
-    if (direction < 0 && viewport.scrollLeft === 0) {
-      viewport.scrollLeft = singleSetWidth;
+    const singleSetWidth = track.scrollWidth / setsCount;
+    scrollPos = singleSetWidth;
+    viewport.scrollLeft = scrollPos;
+
+    function wrapScrollPos() {
+      if (singleSetWidth <= 0) return;
+      if (scrollPos >= singleSetWidth * 2) {
+        scrollPos -= singleSetWidth;
+        viewport.scrollLeft = scrollPos;
+      } else if (scrollPos < singleSetWidth) {
+        scrollPos += singleSetWidth;
+        viewport.scrollLeft = scrollPos;
+      }
     }
 
     function step() {
       if (!paused && !dragState.isDown && singleSetWidth > 0) {
-        viewport.scrollLeft += speed * direction;
-        if (direction > 0 && viewport.scrollLeft >= singleSetWidth * 2) {
-          viewport.scrollLeft -= singleSetWidth;
-        } else if (direction < 0 && viewport.scrollLeft <= 0) {
-          viewport.scrollLeft += singleSetWidth;
-        }
+        scrollPos += speed * direction;
+        wrapScrollPos();
+        viewport.scrollLeft = scrollPos;
+      } else {
+        scrollPos = viewport.scrollLeft;
+        wrapScrollPos();
       }
       requestAnimationFrame(step);
     }
@@ -685,10 +698,16 @@ function setupAutoSwipeRow(viewport, track, items, direction = 1, speed = 0.5) {
   });
 
   viewport.addEventListener("mouseenter", () => { paused = true; });
-  viewport.addEventListener("mouseleave", () => { paused = false; });
+  viewport.addEventListener("mouseleave", () => {
+    scrollPos = viewport.scrollLeft;
+    paused = false;
+  });
   viewport.addEventListener("touchstart", () => { paused = true; }, { passive: true });
   viewport.addEventListener("touchend", () => {
-    setTimeout(() => { paused = false; }, 1200);
+    setTimeout(() => {
+      scrollPos = viewport.scrollLeft;
+      paused = false;
+    }, 1000);
   }, { passive: true });
 
   viewport.addEventListener("pointerdown", (e) => {
@@ -705,11 +724,13 @@ function setupAutoSwipeRow(viewport, track, items, direction = 1, speed = 0.5) {
     const dx = e.clientX - dragState.startX;
     if (Math.abs(dx) > 6) dragState.moved = true;
     viewport.scrollLeft = dragState.scrollStart - dx;
+    scrollPos = viewport.scrollLeft;
   });
 
   window.addEventListener("pointerup", () => {
     if (!dragState.isDown) return;
     dragState.isDown = false;
+    scrollPos = viewport.scrollLeft;
     viewport.classList.remove("is-dragging");
     setTimeout(() => { dragState.moved = false; }, 50);
   });
@@ -726,8 +747,10 @@ function renderAppsShowcase(apps) {
 
   if (row2Items.length === 0) row2Items.push(...row1Items);
 
-  setupAutoSwipeRow(appsRow1, appsTrack1, row1Items, 1, 0.55);
-  setupAutoSwipeRow(appsRow2, appsTrack2, row2Items, -1, 0.45);
+  // Row 1: Left to Right (direction = -1 visually moves cards ->)
+  // Row 2: Right to Left (direction = 1 visually moves cards <-)
+  setupAutoSwipeRow(appsRow1, appsTrack1, row1Items, -1, 0.65);
+  setupAutoSwipeRow(appsRow2, appsTrack2, row2Items, 1, 0.65);
   bindCursorHover();
 }
 
