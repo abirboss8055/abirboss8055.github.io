@@ -1,5 +1,14 @@
 [
   {
+    "name": "cutoutlab",
+    "title": "Cutoutlab",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-upload browser-based AI background remover powered by @imgly/background-removal (ISNet), with Erase and Restore brushes, backdrop studio, shadows, sticker outlines, framing presets, and PNG/WebP/JPG export.",
+    "repoUrl": "https://github.com/abirboss8055/cutoutlab",
+    "liveUrl": "https://heyabir.bro.bd/cutoutlab/"
+  },
+  {
     "name": "vectorforge",
     "title": "Vectorforge",
     "language": "JavaScript",
