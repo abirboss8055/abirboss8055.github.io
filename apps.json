@@ -1,0 +1,82 @@
+[
+  {
+    "title": "CutoutLab",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Browser-based image cutout and background removal workspace built for fast, clean exports.",
+    "url": "https://heyabir.bro.bd/cutoutlab/"
+  },
+  {
+    "title": "VectorForge",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Lightweight vector graphics and SVG utility built for quick browser-based editing and export.",
+    "url": "https://heyabir.bro.bd/vectorforge/"
+  },
+  {
+    "title": "DropBeam",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Fast peer-focused file sharing and transfer web app with a minimal, distraction-free interface.",
+    "url": "https://heyabir.bro.bd/dropbeam/"
+  },
+  {
+    "title": "CardForge",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Interactive card design and layout generator for creating clean shareable visuals in the browser.",
+    "url": "https://heyabir.bro.bd/cardforge/"
+  },
+  {
+    "title": "QRForge",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Instant QR code generator with clean styling and one-click export, running completely client-side.",
+    "url": "https://heyabir.bro.bd/qrforge/"
+  },
+  {
+    "title": "PixSqueeze",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Client-side image compressor for shrinking photo file sizes without uploading to a server.",
+    "url": "https://heyabir.bro.bd/pixsqueeze/"
+  },
+  {
+    "title": "JSONForge",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Clean JSON formatter, validator, and viewer designed for developers working with structured data.",
+    "url": "https://heyabir.bro.bd/jsonforge/"
+  },
+  {
+    "title": "MetaPeek",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Inspect Open Graph tags, metadata, and social link previews cleanly in one place.",
+    "url": "https://heyabir.bro.bd/metapeek/"
+  },
+  {
+    "title": "Doomsday",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Interactive web experience and countdown utility crafted with JavaScript.",
+    "url": "https://heyabir.bro.bd/doomsday/"
+  },
+  {
+    "title": "Type Drive City",
+    "platform": "web",
+    "tag": "Web App",
+    "icon": "",
+    "description": "Interactive typing and driving web game built with JavaScript.",
+    "url": "https://heyabir.bro.bd/type-drive-city"
+  }
+]

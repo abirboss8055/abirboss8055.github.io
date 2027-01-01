@@ -430,3 +430,321 @@ buildOrbit("all");
 startAutoOrbit();
 bindCursorHover();
 loadSyncedRepos();
+
+// ==========================================================================
+// Apps Showcase (2-Row Auto-Slide, Swipe & Popup Modal)
+// ==========================================================================
+const appsTrack1 = document.getElementById("appsTrack1");
+const appsTrack2 = document.getElementById("appsTrack2");
+const appsRow1 = document.getElementById("appsRow1");
+const appsRow2 = document.getElementById("appsRow2");
+const appModalBackdrop = document.getElementById("appModalBackdrop");
+const appModalClose = document.getElementById("appModalClose");
+const appModalIcon = document.getElementById("appModalIcon");
+const appModalPlatform = document.getElementById("appModalPlatform");
+const appModalTitle = document.getElementById("appModalTitle");
+const appModalDesc = document.getElementById("appModalDesc");
+const appModalActions = document.getElementById("appModalActions");
+
+const FALLBACK_APPS = [
+  {
+    title: "CutoutLab",
+    platform: "web",
+    tag: "Web App",
+    icon: "",
+    description: "Browser-based image cutout and background removal workspace built for fast, clean exports.",
+    url: "https://heyabir.bro.bd/cutoutlab/"
+  },
+  {
+    title: "VectorForge",
+    platform: "web",
+    tag: "Web App",
+    icon: "",
+    description: "Lightweight vector graphics and SVG utility built for quick browser-based editing and export.",
+    url: "https://heyabir.bro.bd/vectorforge/"
+  },
+  {
+    title: "DropBeam",
+    platform: "web",
+    tag: "Web App",
+    icon: "",
+    description: "Fast peer-focused file sharing and transfer web app with a minimal, distraction-free interface.",
+    url: "https://heyabir.bro.bd/dropbeam/"
+  },
+  {
+    title: "QRForge",
+    platform: "web",
+    tag: "Web App",
+    icon: "",
+    description: "Instant QR code generator with clean styling and one-click export, running completely client-side.",
+    url: "https://heyabir.bro.bd/qrforge/"
+  }
+];
+
+function getAppInitials(title) {
+  const words = String(title || "AP").trim().split(/\s+/);
+  if (words.length >= 2) {
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  return words[0].slice(0, 2).toUpperCase();
+}
+
+function toDirectDownloadUrl(url) {
+  if (!url || typeof url !== "string") return "#";
+  const trimmed = url.trim();
+  const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+  if (fileMatch && fileMatch[1]) {
+    return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
+  }
+  const openMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&]+)/i);
+  if (openMatch && openMatch[1]) {
+    return `https://drive.google.com/uc?export=download&id=${openMatch[1]}`;
+  }
+  return trimmed;
+}
+
+function createAppIcon(app) {
+  const wrap = document.createElement("div");
+  const initials = getAppInitials(app.title);
+
+  if (app.icon && app.icon.trim()) {
+    const img = document.createElement("img");
+    img.src = app.icon.trim();
+    img.alt = `${app.title} icon`;
+    img.loading = "lazy";
+    img.addEventListener("error", () => {
+      wrap.innerHTML = `<span class="app-icon-fallback">${initials}</span>`;
+    });
+    wrap.appendChild(img);
+  } else {
+    wrap.innerHTML = `<span class="app-icon-fallback">${initials}</span>`;
+  }
+  return wrap;
+}
+
+function getPlatformBadge(platform) {
+  const p = String(platform || "web").toLowerCase();
+  if (p === "android") return "Android • APK";
+  if (p === "windows") return "Windows • EXE";
+  return "Web App";
+}
+
+function showToastMessage(msg) {
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+    toast.textContent = "Email copied to clipboard";
+  }, 2400);
+}
+
+function openAppModal(app) {
+  if (!appModalBackdrop) return;
+
+  appModalIcon.innerHTML = "";
+  const iconContent = createAppIcon(app);
+  while (iconContent.firstChild) {
+    appModalIcon.appendChild(iconContent.firstChild);
+  }
+
+  const platform = String(app.platform || "web").toLowerCase();
+  appModalPlatform.textContent = app.tag || getPlatformBadge(platform);
+  appModalTitle.textContent = app.title;
+  appModalDesc.textContent = app.description || "";
+  appModalActions.innerHTML = "";
+
+  if (platform === "android" || platform === "windows") {
+    const downloadUrl = toDirectDownloadUrl(app.url);
+    const label = platform === "android" ? "Download Now for Android" : "Download Now for Windows";
+    const btn = document.createElement("a");
+    btn.href = downloadUrl;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    btn.setAttribute("download", "");
+    btn.className = "btn btn-primary";
+    btn.setAttribute("data-cursor", "hover");
+    btn.innerHTML = `<span>${label}</span><span class="btn-arrow">&#8595;</span>`;
+    btn.addEventListener("click", () => {
+      showToastMessage(`Starting ${platform === "android" ? "Android" : "Windows"} download...`);
+    });
+    appModalActions.appendChild(btn);
+  } else {
+    const btn = document.createElement("a");
+    btn.href = app.url || "#";
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+    btn.className = "btn btn-primary";
+    btn.setAttribute("data-cursor", "hover");
+    btn.innerHTML = `<span>See Now</span><span class="btn-arrow">&#8599;</span>`;
+    appModalActions.appendChild(btn);
+  }
+
+  const closeGhost = document.createElement("button");
+  closeGhost.type = "button";
+  closeGhost.className = "btn btn-ghost";
+  closeGhost.setAttribute("data-cursor", "hover");
+  closeGhost.textContent = "Close";
+  closeGhost.addEventListener("click", closeAppModal);
+  appModalActions.appendChild(closeGhost);
+
+  appModalBackdrop.classList.add("open");
+  appModalBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  bindCursorHover();
+}
+
+function closeAppModal() {
+  if (!appModalBackdrop) return;
+  appModalBackdrop.classList.remove("open");
+  appModalBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+if (appModalClose) {
+  appModalClose.addEventListener("click", closeAppModal);
+}
+
+if (appModalBackdrop) {
+  appModalBackdrop.addEventListener("click", (e) => {
+    if (e.target === appModalBackdrop) closeAppModal();
+  });
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && appModalBackdrop && appModalBackdrop.classList.contains("open")) {
+    closeAppModal();
+  }
+});
+
+function buildAppCard(app, dragState) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "app-card";
+  card.setAttribute("data-cursor", "hover");
+
+  const iconBox = createAppIcon(app);
+  iconBox.className = "app-card-icon";
+
+  const info = document.createElement("div");
+  info.className = "app-card-info";
+
+  const title = document.createElement("span");
+  title.className = "app-card-title";
+  title.textContent = app.title;
+
+  const tag = document.createElement("span");
+  tag.className = "app-card-tag";
+  tag.textContent = app.tag || getPlatformBadge(app.platform);
+
+  info.appendChild(title);
+  info.appendChild(tag);
+  card.appendChild(iconBox);
+  card.appendChild(info);
+
+  card.addEventListener("click", () => {
+    if (dragState.moved) return;
+    openAppModal(app);
+  });
+
+  return card;
+}
+
+function setupAutoSwipeRow(viewport, track, items, direction = 1, speed = 0.5) {
+  if (!viewport || !track || !items.length) return;
+  track.innerHTML = "";
+
+  const dragState = { isDown: false, startX: 0, scrollStart: 0, moved: false };
+
+  // Duplicate items twice so the loop resets seamlessly
+  const repeated = [...items, ...items, ...items];
+  repeated.forEach((app) => {
+    track.appendChild(buildAppCard(app, dragState));
+  });
+
+  let paused = false;
+
+  requestAnimationFrame(() => {
+    const singleSetWidth = track.scrollWidth / 3;
+    if (direction < 0 && viewport.scrollLeft === 0) {
+      viewport.scrollLeft = singleSetWidth;
+    }
+
+    function step() {
+      if (!paused && !dragState.isDown && singleSetWidth > 0) {
+        viewport.scrollLeft += speed * direction;
+        if (direction > 0 && viewport.scrollLeft >= singleSetWidth * 2) {
+          viewport.scrollLeft -= singleSetWidth;
+        } else if (direction < 0 && viewport.scrollLeft <= 0) {
+          viewport.scrollLeft += singleSetWidth;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  viewport.addEventListener("mouseenter", () => { paused = true; });
+  viewport.addEventListener("mouseleave", () => { paused = false; });
+  viewport.addEventListener("touchstart", () => { paused = true; }, { passive: true });
+  viewport.addEventListener("touchend", () => {
+    setTimeout(() => { paused = false; }, 1200);
+  }, { passive: true });
+
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") return;
+    dragState.isDown = true;
+    dragState.moved = false;
+    dragState.startX = e.clientX;
+    dragState.scrollStart = viewport.scrollLeft;
+    viewport.classList.add("is-dragging");
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragState.isDown) return;
+    const dx = e.clientX - dragState.startX;
+    if (Math.abs(dx) > 6) dragState.moved = true;
+    viewport.scrollLeft = dragState.scrollStart - dx;
+  });
+
+  window.addEventListener("pointerup", () => {
+    if (!dragState.isDown) return;
+    dragState.isDown = false;
+    viewport.classList.remove("is-dragging");
+    setTimeout(() => { dragState.moved = false; }, 50);
+  });
+}
+
+function renderAppsShowcase(apps) {
+  if (!Array.isArray(apps) || apps.length === 0) return;
+  const row1Items = [];
+  const row2Items = [];
+  apps.forEach((app, i) => {
+    if (i % 2 === 0) row1Items.push(app);
+    else row2Items.push(app);
+  });
+
+  if (row2Items.length === 0) row2Items.push(...row1Items);
+
+  setupAutoSwipeRow(appsRow1, appsTrack1, row1Items, 1, 0.55);
+  setupAutoSwipeRow(appsRow2, appsTrack2, row2Items, -1, 0.45);
+  bindCursorHover();
+}
+
+async function loadApps() {
+  try {
+    const res = await fetch(`./apps.json?v=${Date.now()}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        renderAppsShowcase(data);
+        return;
+      }
+    }
+  } catch {
+    // Fallback when opened offline or via file://
+  }
+  renderAppsShowcase(FALLBACK_APPS);
+}
+
+loadApps();

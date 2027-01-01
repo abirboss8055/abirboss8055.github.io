@@ -35,6 +35,7 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#about" class="nav-link" data-cursor="hover">About</a>
         <a href="#projects" class="nav-link" data-cursor="hover">Projects</a>
+        <a href="#apps" class="nav-link" data-cursor="hover">Apps</a>
         <a href="#skills" class="nav-link" data-cursor="hover">Skills</a>
         <a href="#contact" class="nav-link" data-cursor="hover">Contact</a>
       </nav>
@@ -56,8 +57,9 @@
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <a href="#about" class="mobile-nav-link">01. About</a>
     <a href="#projects" class="mobile-nav-link">02. Projects</a>
-    <a href="#skills" class="mobile-nav-link">03. Skills</a>
-    <a href="#contact" class="mobile-nav-link">04. Contact</a>
+    <a href="#apps" class="mobile-nav-link">03. Apps</a>
+    <a href="#skills" class="mobile-nav-link">04. Skills</a>
+    <a href="#contact" class="mobile-nav-link">05. Contact</a>
   </div>
 
   <main>
@@ -206,11 +208,34 @@
       </div>
     </section>
 
+    <!-- Built Apps Showcase Section -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">03 / APPS SHOWCASE</span>
+          <h2 class="section-title">Apps I Built</h2>
+        </div>
+
+        <p class="apps-subtitle reveal-up">
+          Swipe or click any app to view details, launch on the web, or download directly.
+        </p>
+      </div>
+
+      <div class="apps-showcase reveal-up" id="appsShowcase">
+        <div class="apps-row-viewport" id="appsRow1" aria-label="Apps row 1">
+          <div class="apps-track" id="appsTrack1"></div>
+        </div>
+        <div class="apps-row-viewport" id="appsRow2" aria-label="Apps row 2">
+          <div class="apps-track" id="appsTrack2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Skills Section -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-index">03 / CAPABILITIES</span>
+          <span class="section-index">04 / CAPABILITIES</span>
           <h2 class="section-title">Technical Skills &amp; Craft</h2>
         </div>
 
@@ -261,7 +286,7 @@
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-index">04 / CONTACT</span>
+          <span class="section-index">05 / CONTACT</span>
           <h2 class="section-title">Let us build something lasting.</h2>
         </div>
 
@@ -307,6 +332,22 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+
+  <!-- App Details Modal -->
+  <div class="app-modal-backdrop" id="appModalBackdrop" aria-hidden="true">
+    <div class="app-modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <button class="app-modal-close" id="appModalClose" type="button" aria-label="Close popup" data-cursor="hover">&times;</button>
+      <div class="app-modal-header">
+        <div class="app-modal-icon" id="appModalIcon"></div>
+        <div class="app-modal-meta">
+          <span class="mono-tag" id="appModalPlatform">WEB APP</span>
+          <h3 class="app-modal-title" id="appModalTitle">App Name</h3>
+        </div>
+      </div>
+      <p class="app-modal-desc" id="appModalDesc"></p>
+      <div class="app-modal-actions" id="appModalActions"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
