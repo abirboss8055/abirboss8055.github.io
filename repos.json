@@ -1,5 +1,23 @@
 [
   {
+    "name": "iconforge",
+    "title": "Iconforge",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-upload browser-based favicon, multi-size binary ICO, and PWA icon pack builder with SVG/PNG/monogram sources, adaptive maskable previews, site.webmanifest generator, head HTML tags, and one-click ZIP export.",
+    "repoUrl": "https://github.com/abirboss8055/iconforge",
+    "liveUrl": "https://heyabir.bro.bd/iconforge/"
+  },
+  {
+    "name": "idsheet",
+    "title": "Idsheet",
+    "language": "JavaScript",
+    "category": "app",
+    "description": "Zero-upload browser-based passport, visa, stamp, and job-portal photo studio with biometric guides, CutoutLab background fills, 300 DPI 4R/A4 print sheets, exact-scale PDF export, and KB-capped digital JPG downloads.",
+    "repoUrl": "https://github.com/abirboss8055/idsheet",
+    "liveUrl": "https://heyabir.bro.bd/idsheet/"
+  },
+  {
     "name": "cutoutlab",
     "title": "Cutoutlab",
     "language": "JavaScript",
